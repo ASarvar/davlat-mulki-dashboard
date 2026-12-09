@@ -7,6 +7,8 @@ raqam) — ishlash davomida emas. Shu paytgacha to'plangan o'zgarishlar pastdagi
 
 ## Chiqarilmagan
 
+## 1.27.2
+
 - **`/api/health`** — sessiyasiz holat endpoint'i (monitoring hub uchun): baza (ishlamasa HTTP 503)
   va sync holati (osilib qolgan run yoki 30 soatdan ortiq yangi run yo'qligi — `degraded`).
 
