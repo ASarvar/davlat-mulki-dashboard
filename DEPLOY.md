@@ -85,6 +85,7 @@ foydalanuvchilar bir marta qayta kirishi kerak.
 docker compose ps                      # hammasi Up, migrate — Exited (0)
 docker compose logs -f web worker
 curl -I http://127.0.0.1:3000/login    # 200
+curl -s http://127.0.0.1:3000/obyektlar/api/health   # "status":"ok"; "degraded" + sync → worker'ni tekshiring
 ```
 
 So'ng brauzerda: kirish → **Sinxronizatsiya** sahifasidan hududni sync qilib ko'ring
