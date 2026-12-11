@@ -7,6 +7,12 @@ raqam) — ishlash davomida emas. Shu paytgacha to'plangan o'zgarishlar pastdagi
 
 ## Chiqarilmagan
 
+## 1.27.3
+
+- **Xavfsizlik:** Next.js 15.5.22 → 15.5.29 (`eslint-config-next` ham). Critical zaifliklar yopildi
+  (Windows serverda va AVIF rasm optimizatsiyasida autentifikatsiyasiz masofadan kod ishga tushirish).
+  Kod o'zgarmadi; `package-lock.json` Linux'da qayta yaratildi.
+
 ## 1.27.2
 
 - **`/api/health`** — sessiyasiz holat endpoint'i (monitoring hub uchun): baza (ishlamasa HTTP 503)
