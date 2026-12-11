@@ -7,6 +7,11 @@ raqam) — ishlash davomida emas. Shu paytgacha to'plangan o'zgarishlar pastdagi
 
 ## Chiqarilmagan
 
+## 1.27.4
+
+- **CI** (`.github/workflows/ci.yml`): har push va PR'da Linux'da `npm ci`, `prisma generate`, tiplar va
+  to'liq `next build`. Windows'da yaratilgan lock endi Docker build'dan oldin, GitHub'da ushlanadi.
+
 ## 1.27.3
 
 - **Xavfsizlik:** Next.js 15.5.22 → 15.5.29 (`eslint-config-next` ham). Critical zaifliklar yopildi

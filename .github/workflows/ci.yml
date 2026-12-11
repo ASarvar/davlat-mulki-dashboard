@@ -1,0 +1,43 @@
+# Har push va pull request'da: Linux'da `npm ci`, tiplar va to'liq `next build`.
+#
+# ⚠️ `npm ci` shu yerda yiqilsa — package-lock.json Windows'da yaratilgan (CLAUDE.md: lock LINUX'da
+#    yaratilishi shart). Docker build'da ham xuddi shu xato chiqadi, shuning uchun bu birinchi to'siq.
+# ⚠️ `next lint` ishlatilmaydi: ESLint konfiguratsiyasi yo'q, buyruq interaktiv so'rov ochadi.
+# ⚠️ Build vaqtida baza kerak emas — Dockerfile'dagi kabi SOXTA qiymatlar.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Tiplar va build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx prisma generate
+
+      - run: npm run typecheck
+
+      - run: npm run build
+        env:
+          DATABASE_URL: postgresql://build:build@localhost:5432/build
+          NEXTAUTH_SECRET: build-time-only-not-a-real-secret
+          NEXT_TELEMETRY_DISABLED: "1"
